@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="帧镜影像是一个电影感商品广告创作原型。查看真实案例、对话式编辑和本地基线测评。">
+  <meta name="theme-color" content="#121311">
+  <!-- Add a GA4 web-stream measurement ID here to enable the opt-in control. -->
+  <meta name="frame-mirror-ga4" content="">
+  <title>帧镜影像｜电影感商业广告工作室</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./" aria-label="帧镜影像首页"><span aria-hidden="true">FM</span>帧镜影像</a>
+    <nav aria-label="主导航">
+      <a href="#case">案例</a>
+      <a href="#evaluation">测评</a>
+      <a href="https://github.com/PhibeXie66/frame-mirror" data-event="source_open" target="_blank" rel="noopener">源码</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow" lang="en">FRAME MIRROR PICTURE HOUSE</p>
+        <h1 id="title">把商品拍成<br>电影海报。</h1>
+        <p class="intro">从电影海报里找灵感，用原始商品图合成广告，再通过对话改光线、构图和背景。</p>
+        <div class="actions">
+          <a class="button" href="#case" data-event="case_open">看创作案例</a>
+          <a class="text-link" href="https://github.com/PhibeXie66/frame-mirror" data-event="source_open" target="_blank" rel="noopener">查看 GitHub 源码</a>
+        </div>
+        <p class="edition">公开作品展示 · 完整创作工具在本地运行</p>
+      </div>
+      <figure class="cover">
+        <img src="media/clip-after.webp" alt="木质夹子置于山谷上方，光束穿过云层照向远处">
+        <figcaption><span>帧镜生成案例</span><span lang="en">THE LIGHT STUDY</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="case" class="section wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">创作案例</p>
+          <h2>保留商品，重做光线</h2>
+        </div>
+        <p>一次真实的对话修改：保留整体风格，让自然光束从云层照下来。商品图由本地合成，背景由生成模型重绘。</p>
+      </div>
+      <div class="case-grid">
+        <figure>
+          <img src="media/clip-before.webp" alt="修改前：夹子悬于灰绿山谷上方，云层光线柔和" loading="lazy">
+          <figcaption>修改前 · 阴云山谷</figcaption>
+        </figure>
+        <figure>
+          <img src="media/clip-after.webp" alt="修改后：保留木质夹子，云层间出现明显放射光束" loading="lazy">
+          <figcaption>修改后 · 自然光束</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="media/clip-motion-cover.webp" data-motion>
+            <source src="media/clip-motion.mp4" type="video/mp4">
+          </video>
+          <figcaption>动态广告 · 本地镜头运动导出</figcaption>
+        </figure>
+      </div>
+      <dl class="workflow">
+        <div><dt>找参考</dt><dd>CLIP 在约 3,000 张电影海报中检索相近的视觉方向。</dd></div>
+        <div><dt>保留原商品</dt><dd>SAM 与 U²-Net 提取主体，FLUX 生成背景，再本地合成。</dd></div>
+        <div><dt>继续修改</dt><dd>确认 Agent 整理的方案后重新生成，微调商品位置并导出作品。</dd></div>
+      </dl>
+    </section>
+
+    <section id="evaluation" class="section wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">本地基线测评</p>
+          <h2>完成任务与落实指令</h2>
+        </div>
+        <p>回溯开发期间保留的 40 条任务日志，并对 6 组修改前后图片做单评审视觉检查。历史样本以鞋履为主。</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>初次生成完成</dt><dd>15<span> / 16</span></dd></div>
+        <div><dt>Agent 修改完成</dt><dd>9<span> / 12</span></dd></div>
+        <div><dt>修改指令落实度</dt><dd>3.0<span> / 5</span></dd></div>
+      </dl>
+      <p class="finding">12 条 Agent 修改任务中有 3 条被内容过滤拦截。视觉抽查中，光束变化清楚可见，指定文案和额外物体移除的表现仍不稳定。</p>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <span>帧镜影像 · 本地原型作品集</span>
+    <div>
+      <button type="button" id="analytics-settings" hidden>访问统计设置</button>
+      <a href="https://github.com/PhibeXie66/frame-mirror" data-event="source_open" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+  <dialog id="analytics-dialog" aria-labelledby="analytics-title">
+    <h2 id="analytics-title">访问统计</h2>
+    <p>允许后，本站会通过 Google Analytics 记录浏览量、页面在前台的时间，以及案例、视频和源码链接的互动。可在页脚随时撤回。</p>
+    <form method="dialog">
+      <button class="text-link" value="no">不允许</button>
+      <button class="button" value="yes">允许统计</button>
+    </form>
+  </dialog>
+</body>
+</html>
